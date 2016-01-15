@@ -29,16 +29,16 @@ Just follow next steps:
 
 1. Go to `config/initializers/settingify.rb` and add the following lines to the beginning:
 
-```ruby
-Settingify.config do |config|
-  config.localization do |localization|
-    localization.active            = true
-    localization.available_locales = [:locale1, :locale2]
+  ```ruby
+  Settingify.config do |config|
+    config.localization do |localization|
+      localization.active            = true
+      localization.available_locales = [:locale1, :locale2]
+    end
   end
-end
-
-# rest of the file
-```
+  
+  # rest of the file
+  ```
 
 2. Make migration for removing `value` column in `settingify_settings` table and add independent column for each available locales using pattern `value_<LOCALE>`. It must be done because of `traco` is works so.
 
